@@ -1,0 +1,79 @@
+<div class="page">
+  <div class="card">
+    <h2 class="title">Alteração de Cliente</h2>
+
+    <!-- Busca por CPF -->
+    <div class="form-row">
+      <div class="field">
+        <label for="cpfCnpjBusca">CPF/CNPJ</label>
+        <input
+          id="cpfCnpjBusca"
+          type="text"
+          [(ngModel)]="cpfCnpjBusca"
+          placeholder="Informe o CPF ou CNPJ"
+          />
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-blue" type="button" (click)="buscar()">
+          Buscar
+        </button>
+        <button class="btn btn-gray" type="button" (click)="voltar()">
+          Voltar
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    @if (msg) {
+      <div class="msg">{{ msg }}</div>
+    }
+
+    @if (idCliente) {
+    <div class="result">
+      <div class="field">
+        <label>Tipo de pessoa</label>
+        <select [(ngModel)]="tipoPessoa"><option value="PF">Pessoa Física</option><option value="PJ">Pessoa Jurídica</option></select>
+      </div>
+      <div class="field">
+        <label>Nome / Razão Social</label>
+        <input type="text" [(ngModel)]="nomeRazaoSocial" maxlength="200" />
+      </div>
+      <div class="field">
+        <label>CPF/CNPJ</label>
+        <input type="text" [(ngModel)]="cpfCnpj" maxlength="18" />
+      </div>
+      <div class="field">
+        <label>País</label>
+        <input type="text" [(ngModel)]="pais" maxlength="100" />
+      </div>
+      <div class="field">
+        <label>UF</label>
+        <input type="text" [(ngModel)]="uf" maxlength="2" />
+      </div>
+      <div class="field">
+        <label>Cidade</label>
+        <input type="text" [(ngModel)]="cidade" maxlength="100" />
+      </div>
+      <div class="field field-full">
+        <label>Endereço</label>
+        <input type="text" [(ngModel)]="endereco" maxlength="300" />
+      </div>
+      <div class="field">
+        <label>Telefone</label>
+        <input type="tel" [(ngModel)]="telefone" maxlength="20" />
+      </div>
+
+      <div class="actions bottom field-full">
+        <button class="btn btn-blue" type="button" (click)="salvar()">
+          Salvar
+        </button>
+        <button class="btn btn-gray" type="button" (click)="voltar()">
+          Voltar
+        </button>
+      </div>
+    </div>
+    }
+  </div>
+</div>

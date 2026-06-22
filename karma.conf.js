@@ -12,7 +12,7 @@ module.exports = function (config) {
     client: { clearContext: false },
     jasmineHtmlReporter: { suppressAll: true },
     coverageReporter: {
-      dir: require('path').join(__dirname, './coverage/cadastramento-front'),
+      dir: require('path').join(__dirname, './coverage/projeto-fiscal-front'),
       subdir: '.',
       reporters: [{ type: 'html' }, { type: 'text-summary' }]
     },

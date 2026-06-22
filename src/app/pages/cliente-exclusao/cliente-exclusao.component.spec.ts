@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { PessoaExclusaoComponent } from './pessoa-exclusao.component';
+import { ClienteExclusaoComponent } from './cliente-exclusao.component';
 
-describe('PessoaExclusaoComponent', () => {
-  let component: PessoaExclusaoComponent;
-  let fixture: ComponentFixture<PessoaExclusaoComponent>;
+describe('ClienteExclusaoComponent', () => {
+  let component: ClienteExclusaoComponent;
+  let fixture: ComponentFixture<ClienteExclusaoComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-    imports: [PessoaExclusaoComponent]
+    imports: [ClienteExclusaoComponent]
 })
     .compileComponents();
     
-    fixture = TestBed.createComponent(PessoaExclusaoComponent);
+    fixture = TestBed.createComponent(ClienteExclusaoComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

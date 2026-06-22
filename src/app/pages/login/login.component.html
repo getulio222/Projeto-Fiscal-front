@@ -1,42 +1,15 @@
 <div class="page">
   <div class="card">
     <div class="header">
-      <h2>Login</h2>
-      <p>Entre com suas credenciais para acessar o sistema.</p>
+      <div class="brand">PF</div>
+      <h1>Projeto Fiscal</h1>
+      <p>Acesse clientes e operações fiscais com segurança.</p>
     </div>
 
-    <form [formGroup]="form" (ngSubmit)="login()" class="form">
-      <div class="field">
-        <label>Usuário</label>
-        <input
-          type="text"
-          formControlName="usuario"
-          placeholder="Digite seu usuário"
-          />
-      </div>
+    <button class="btn" type="button" (click)="login()" [disabled]="entrando">
+      {{ entrando ? "Redirecionando..." : "Entrar com segurança" }}
+    </button>
 
-      <div class="field">
-        <label>Senha</label>
-        <input
-          type="password"
-          formControlName="senha"
-          placeholder="Digite sua senha"
-          />
-      </div>
-
-      <div class="actions">
-        <button class="btn" type="submit">Entrar</button>
-      </div>
-
-      @if (errorMsg) {
-        <div class="error">
-          {{ errorMsg }}
-        </div>
-      }
-
-      <div class="hint">
-        Após login, você será direcionado ao menu principal.
-      </div>
-    </form>
+    <p class="hint">Sua senha é protegida e administrada pelo Keycloak.</p>
   </div>
 </div>

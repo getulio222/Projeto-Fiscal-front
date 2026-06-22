@@ -5,11 +5,11 @@ import { AuthGuard } from "./security/auth.guard";
 
 import { HomeComponent } from "./pages/home/home.component";
 import { LoginComponent } from "./pages/login/login.component";
-import { PessoaCadastroComponent } from "./pages/pessoa-cadastro/pessoa-cadastro.component";
-import { PessoaAlteracaoComponent } from "./pages/pessoa-alteracao/pessoa-alteracao.component";
-import { PessoaConsultaComponent } from "./pages/pessoa-consulta/pessoa-consulta.component";
-import { PessoaExclusaoComponent } from "./pages/pessoa-exclusao/pessoa-exclusao.component";
-import { PessoaListagemComponent } from "./pages/pessoa-listagem/pessoa-listagem.component";
+import { ClienteCadastroComponent } from "./pages/cliente-cadastro/cliente-cadastro.component";
+import { ClienteAlteracaoComponent } from "./pages/cliente-alteracao/cliente-alteracao.component";
+import { ClienteConsultaComponent } from "./pages/cliente-consulta/cliente-consulta.component";
+import { ClienteExclusaoComponent } from "./pages/cliente-exclusao/cliente-exclusao.component";
+import { ClienteListagemComponent } from "./pages/cliente-listagem/cliente-listagem.component";
 
 const routes: Routes = [
   { path: "login", component: LoginComponent },
@@ -20,29 +20,34 @@ const routes: Routes = [
   },
 
   {
-    path: "pessoa/cadastro",
-    component: PessoaCadastroComponent,
+    path: "cliente/cadastro",
+    component: ClienteCadastroComponent,
     canActivate: [AuthGuard],
+    data: { roles: ["ADMIN", "OPERADOR"] },
   },
   {
-    path: "pessoa/alteracao",
-    component: PessoaAlteracaoComponent,
+    path: "cliente/alteracao",
+    component: ClienteAlteracaoComponent,
     canActivate: [AuthGuard],
+    data: { roles: ["ADMIN", "OPERADOR"] },
   },
   {
-    path: "pessoa/consulta",
-    component: PessoaConsultaComponent,
+    path: "cliente/consulta",
+    component: ClienteConsultaComponent,
     canActivate: [AuthGuard],
+    data: { roles: ["ADMIN", "OPERADOR", "CONSULTA"] },
   },
   {
-    path: "pessoa/exclusao",
-    component: PessoaExclusaoComponent,
+    path: "cliente/exclusao",
+    component: ClienteExclusaoComponent,
     canActivate: [AuthGuard],
+    data: { roles: ["ADMIN"] },
   },
   {
-    path: "pessoa/listagem",
-    component: PessoaListagemComponent,
+    path: "cliente/listagem",
+    component: ClienteListagemComponent,
     canActivate: [AuthGuard],
+    data: { roles: ["ADMIN", "OPERADOR", "CONSULTA"] },
   },
 
   { path: "**", redirectTo: "" },

@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="card">
+    <h2 class="title">Consulta de Cliente</h2>
+
+    <div class="form-row">
+      <div class="field">
+        <label>CPF/CNPJ</label>
+        <input
+          type="text"
+          [(ngModel)]="cpfCnpj"
+          placeholder="Informe o CPF ou CNPJ"
+          />
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-blue" type="button" (click)="buscar()">
+          Buscar
+        </button>
+        <button class="btn btn-gray" type="button" (click)="voltar()">
+          Voltar
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    @if (msg) {
+      <div class="msg">{{ msg }}</div>
+    }
+
+    @if (cliente) {
+      <div class="result">
+        <div class="field"><label>Tipo de pessoa</label><input [value]="cliente.tipoPessoa" disabled /></div>
+        <div class="field"><label>Nome / Razão Social</label><input [value]="cliente.nomeRazaoSocial" disabled /></div>
+        <div class="field"><label>CPF/CNPJ</label><input [value]="cliente.cpfCnpj" disabled /></div>
+        <div class="field"><label>País</label><input [value]="cliente.pais" disabled /></div>
+        <div class="field"><label>UF</label><input [value]="cliente.uf" disabled /></div>
+        <div class="field"><label>Cidade</label><input [value]="cliente.cidade" disabled /></div>
+        <div class="field field-full"><label>Endereço</label><input [value]="cliente.endereco" disabled /></div>
+        <div class="field"><label>Telefone</label><input [value]="cliente.telefone || ''" disabled /></div>
+        <div class="footer field-full">
+          <button class="btn btn-gray" type="button" (click)="voltar()">
+            Voltar
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>
