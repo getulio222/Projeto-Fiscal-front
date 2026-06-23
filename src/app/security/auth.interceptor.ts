@@ -1,15 +1,17 @@
 import { Injectable } from "@angular/core";
-import { HttpInterceptor, HttpRequest, HttpHandler } from "@angular/common/http";
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from "@angular/common/http";
+import { from, Observable, switchMap } from "rxjs";
+import { AuthService } from "../services/auth.service";
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
-  intercept(req: HttpRequest<any>, next: HttpHandler) {
-    const token = localStorage.getItem("token");
-    if (token) {
-      req = req.clone({
+  constructor(private readonly auth: AuthService) {}
+
+  intercept(req: HttpRequest<unknown>, next: HttpHandler): Observable<HttpEvent<unknown>> {
+    return from(this.auth.getToken()).pipe(
+      switchMap((token) => next.handle(token ? req.clone({
         setHeaders: { Authorization: `Bearer ${token}` },
-      });
-    }
-    return next.handle(req);
+      }) : req)),
+    );
   }
 }

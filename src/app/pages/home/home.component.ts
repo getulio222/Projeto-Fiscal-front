@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
-import { Router, RouterLink } from "@angular/router";
+import { RouterLink } from "@angular/router";
+import { AuthService } from "../../services/auth.service";
 
 @Component({
     selector: "app-home",
@@ -8,10 +9,9 @@ import { Router, RouterLink } from "@angular/router";
     imports: [RouterLink]
 })
 export class HomeComponent {
-  constructor(private router: Router) {}
+  constructor(public readonly auth: AuthService) {}
 
-  sair(): void {
-    localStorage.removeItem("token");
-    this.router.navigate(["/login"]);
+  sair(): Promise<void> {
+    return this.auth.logout();
   }
 }

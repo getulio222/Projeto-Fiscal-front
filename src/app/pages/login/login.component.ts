@@ -1,5 +1,4 @@
-import { Component } from "@angular/core";
-import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from "@angular/forms";
+import { Component, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
 
@@ -7,34 +6,20 @@ import { AuthService } from "../../services/auth.service";
     selector: "app-login",
     templateUrl: "./login.component.html",
     styleUrls: ["./login.component.scss"],
-    imports: [ReactiveFormsModule]
 })
-export class LoginComponent {
-  form: FormGroup;
-  errorMsg = "";
+export class LoginComponent implements OnInit {
+  entrando = false;
 
-  constructor(
-    private fb: FormBuilder,
-    private auth: AuthService,
-    private router: Router
-  ) {
-    this.form = this.fb.group({
-      usuario: ["", Validators.required],
-      senha: ["", Validators.required],
-    });
+  constructor(private auth: AuthService, private router: Router) {}
+
+  ngOnInit(): void {
+    if (this.auth.isAuthenticated()) {
+      void this.router.navigate(["/"]);
+    }
   }
 
-  login(): void {
-    this.errorMsg = "";
-
-    if (this.form.invalid) {
-      this.errorMsg = "Informe usuário e senha.";
-      return;
-    }
-
-    this.auth.login(this.form.value).subscribe({
-      next: () => this.router.navigate(["/"]),
-      error: () => (this.errorMsg = "Usuário ou senha inválidos"),
-    });
+  async login(): Promise<void> {
+    this.entrando = true;
+    await this.auth.login();
   }
 }

@@ -1,0 +1,82 @@
+<div class="page">
+  <div class="card">
+    <h2 class="title">Cadastro de Cliente</h2>
+
+    @if (msg) {
+      <div class="msg">{{ msg }}</div>
+    }
+
+    <div class="result">
+      <div class="field">
+        <label for="tipoPessoa">Tipo de pessoa</label>
+        <select id="tipoPessoa" [(ngModel)]="tipoPessoa">
+          <option value="PF">Cliente Física</option>
+          <option value="PJ">Cliente Jurídica</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="nomeRazaoSocial">Nome / Razão Social</label>
+        <input
+          id="nomeRazaoSocial"
+          type="text"
+          [(ngModel)]="nomeRazaoSocial"
+          maxlength="200"
+          required
+          />
+      </div>
+
+      <div class="field">
+        <label for="cpfCnpj">{{ tipoPessoa === "PF" ? "CPF" : "CNPJ" }}</label>
+        <input
+          id="cpfCnpj"
+          type="text"
+          inputmode="numeric"
+          [(ngModel)]="cpfCnpj"
+          [maxlength]="tipoPessoa === 'PF' ? 14 : 18"
+          required
+          />
+      </div>
+
+      <div class="field">
+        <label for="pais">País</label>
+        <input id="pais" type="text" [(ngModel)]="pais" maxlength="100" required />
+      </div>
+
+      <div class="field field-uf">
+        <label for="uf">UF</label>
+        <input id="uf" type="text" [(ngModel)]="uf" maxlength="2" required />
+      </div>
+
+      <div class="field">
+        <label for="cidade">Cidade</label>
+        <input
+          id="cidade"
+          type="text"
+          [(ngModel)]="cidade"
+          maxlength="100"
+          required
+          />
+      </div>
+
+      <div class="field field-full">
+        <label for="endereco">Endereço</label>
+        <input id="endereco" type="text" [(ngModel)]="endereco" maxlength="300" required />
+      </div>
+
+      <div class="field">
+        <label for="telefone">Telefone</label>
+        <input id="telefone" type="tel" inputmode="tel" [(ngModel)]="telefone" maxlength="20" />
+      </div>
+
+      <div class="actions bottom field-full">
+        <button class="btn btn-blue" type="button" (click)="salvar()">
+          Salvar
+        </button>
+        <button class="btn btn-gray" type="button" (click)="voltar()">
+          Voltar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
